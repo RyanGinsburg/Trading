@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
 import matplotlib.pyplot as plt
@@ -12,7 +13,7 @@ import pandas as pd
 import optuna
 import pandas_market_calendars as mcal
 
-api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+api_token = os.environ.get("FMP_API_KEY", "")
 
 # Utility Functions
 def v2_create_dataset(data, time_step):

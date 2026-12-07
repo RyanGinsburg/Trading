@@ -1,3 +1,4 @@
+import os
 import yfinance as yf
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
@@ -105,7 +106,7 @@ def evaluate_predictions(historical_prices, future_prices, predicted_averages, l
     return evaluation_results, ideal_profit, buy_and_hold_profit
 
 
-api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+api_token = os.environ.get("FMP_API_KEY", "")
 market_days = get_market_days(2015, 2025)
 
 # Parameters

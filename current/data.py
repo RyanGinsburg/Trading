@@ -989,7 +989,7 @@ def process_stock(stock):
 # Initialize global variables and constants
 testing = False
 db_name = 'trading_algo.db'
-api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+api_token = os.environ.get("FMP_API_KEY", "")
 technical_indicators = ['williams', 'rsi', 'adx']
 conn = sqlite3.connect(db_name)
 cursor = conn.cursor()

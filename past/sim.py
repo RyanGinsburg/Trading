@@ -1,3 +1,4 @@
+import os
 import yfinance as yf
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
@@ -60,7 +61,7 @@ def adjusted_exponential_weighted_average(scores, alpha=0.5):
     weighted_sum = sum(score * weight for score, weight in zip(scores, weights))
     return weighted_sum / total_weights
 
-api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+api_token = os.environ.get("FMP_API_KEY", "")
 market_days = get_market_days(2015, 2025)
 
 # Parameters

@@ -1,3 +1,4 @@
+import os
 import yfinance as yf
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
@@ -38,7 +39,7 @@ def fetch_stock_data(stock, start_date='2019-10-14 00:00:00', end_date=datetime.
     df_filtered = combined_df.loc[start_date:end_date]
     return df_filtered
 
-api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+api_token = os.environ.get("FMP_API_KEY", "")
 
 # Parameters
 stock = 'msft'

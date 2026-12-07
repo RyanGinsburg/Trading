@@ -17,8 +17,8 @@ import requests
 from textblob import TextBlob  # pip install textblob
 import multiprocessing
 
-YOUR_SECRET = "81zHs9ZUNsP2o2HL8grxv7oBVjBsUgcviSCrMese"
-YOUR_KEY = "PKMI001E6DXX6L93PF92"
+YOUR_SECRET = os.environ.get("ALPACA_API_SECRET", "")
+YOUR_KEY = os.environ.get("ALPACA_API_KEY_ID", "")
 
 def process_stock(args):
     symbol, groups, json_path = args

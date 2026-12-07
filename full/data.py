@@ -995,7 +995,7 @@ db_name = 'trading_algo.db'
 conn = sqlite3.connect(db_name)
 cursor = conn.cursor()
 opt_history = OptimizationHistory()
-api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+api_token = os.environ.get("FMP_API_KEY", "")
 technical_indicators = ['williams', 'rsi', 'adx']
 market_days = get_market_days(2015, 2026)
 if testing:

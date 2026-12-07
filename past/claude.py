@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 import tensorflow as tf
@@ -213,7 +214,7 @@ class StockPricePredictor:
 
 # Example usage
 if __name__ == "__main__":
-    api_token = 'lFVm52EqS8EuypuH9FqhzhMAbo7zbeNb'
+    api_token = os.environ.get("FMP_API_KEY", "")
     predictor = StockPricePredictor('AAPL', api_token)
     
     end_date = datetime.now() - timedelta(days=270)
